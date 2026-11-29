@@ -16,7 +16,6 @@
 <h4>Add ToDo Item</h4>
 <EditForm Model="newTodo" OnValidSubmit="AddTodo">
     <DataAnnotationsValidator />
-    <ValidationSummary />
     <div class="form-group">
         <label for="newTodo.ToDoItem">ToDo Item</label>
         <InputText id="newTodo.ToDoItem" class="form-control" @bind-Value="newTodo.ToDoItem" />
