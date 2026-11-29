@@ -1,5 +1,9 @@
 ﻿@page "/upload"
 @using Microsoft.AspNetCore.Components.Forms
+@inject HttpClient Http
+@inject IConfiguration Config
+@inject NavigationManager Nav
+@inject ApiRoutes ApiRoutes
 
 <h3>Upload TikTok Video</h3>
 

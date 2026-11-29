@@ -6,15 +6,6 @@ namespace OfflineDemo.Pages;
 
 public partial class TikTokUpload
 {
-    [Inject]
-    private HttpClient Http { get; set; }
-    [Inject]
-    private IConfiguration Config { get; set; }
-    [Inject]
-    private NavigationManager Nav { get; set; }
-    [Inject]
-    private ApiRoutes ApiRoutes { get; set; }
-
     private UploadModel uploadModel = new();
     private IBrowserFile? mp4File;
     private IBrowserFile? imageFile;

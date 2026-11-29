@@ -6,8 +6,6 @@ namespace OfflineDemo.Pages;
 
 public partial class ToDo
 {
-    [Inject]
-    private ILocalStorageService LocalStorage { get; set; }
     private List<TodoModel> todos;
     private TodoModel newTodo = new();
 
