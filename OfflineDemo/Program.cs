@@ -10,10 +10,11 @@ builder.RootComponents.Add<HeadOutlet>("head::after");
 
 builder.Services.AddScoped(sp => new HttpClient());
 builder.Services.AddBlazoredLocalStorage();
+builder.Services.AddSingleton<ApiRoutes>();
 
 builder.Services.Configure<KestrelServerOptions>(options =>
 {
-	options.Limits.MaxRequestBodySize = 800L * 1024 * 1024; // 800 MB
+    options.Limits.MaxRequestBodySize = 800L * 1024 * 1024; // 800 MB
 });
 
 await builder.Build().RunAsync();

@@ -1,9 +1,11 @@
 ﻿@page "/shorts"
 
-@inject HttpClient httpClient
-@inject IConfiguration config
-
 <h3>Shorts List</h3>
+
+@if (!string.IsNullOrEmpty(resultMessage))
+{
+    <p>@resultMessage</p>
+}
 
 @if (shorts == null)
 {
@@ -42,21 +44,4 @@ else
             }
         </tbody>
     </table>
-}
-
-@code {
-    private List<ShortsModel>? shorts;
-
-    protected override async Task OnInitializedAsync()
-    {
-        try
-        {
-            string url = $"{config["ApiUrl"]}/shorts";
-            shorts = await httpClient.GetFromJsonAsync<List<ShortsModel>>(url);
-        }
-        catch (Exception ex)
-        {
-            Console.Error.WriteLine($"Error fetching shorts: {ex.Message}");
-        }
-    }
 }

@@ -1,5 +1,4 @@
 ﻿@page "/todo"
-@inject ILocalStorageService localStorage
 
 <h3>ToDo</h3>
 
@@ -24,26 +23,3 @@
     </div>
     <button type="submit" class="btn btn-primary">Add</button>
 </EditForm>
-
-@code {
-    private List<TodoModel> todos;
-    private TodoModel newTodo = new();
-
-    protected override async Task OnInitializedAsync()
-    {
-        todos = await localStorage.GetItemAsync<List<TodoModel>>("todos");
-
-        if (todos is null || todos.Count == 0)
-        {
-            todos = new();
-            await localStorage.SetItemAsync("todos", todos);
-        }
-    }
-
-    private async Task AddTodo()
-    {
-        todos.Add(newTodo);
-        newTodo = new();
-        await localStorage.SetItemAsync("todos", todos);
-    }
-}
