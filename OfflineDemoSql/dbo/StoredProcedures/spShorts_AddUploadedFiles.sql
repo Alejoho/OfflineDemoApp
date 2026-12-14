@@ -5,6 +5,6 @@
 AS
 begin
 	update dbo.Shorts
-	set VideoFileUrl = @videoFileUrl, ImageFileUrl = @imageFileUrl, IsUploaded = 1
+	set VideoFileUrl = @videoFileUrl, ImageFileUrl = @imageFileUrl
 	where Id = @id;
 end

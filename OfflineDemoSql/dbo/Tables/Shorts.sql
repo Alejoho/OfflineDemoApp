@@ -6,6 +6,5 @@
     Hashtags NVARCHAR(75),
     VideoFileUrl NVARCHAR(1024),
     ImageFileUrl NVARCHAR(1024), 
-    [IsUploaded] BIT NOT NULL DEFAULT 0, 
     [DateCreated] DATETIME2 NULL DEFAULT SYSUTCDATETIME()
 )

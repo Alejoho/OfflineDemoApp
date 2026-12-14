@@ -8,5 +8,4 @@ public class ShortsModel
     public string? Hashtags { get; set; }
     public string? VideoFileUrl { get; set; }
     public string? ImageFileUrl { get; set; }
-    public bool IsUploaded { get; set; } = false;
 }
