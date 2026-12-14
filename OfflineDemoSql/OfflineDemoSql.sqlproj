@@ -72,4 +72,7 @@
   <ItemGroup>
     <None Include="PublishProfiles\OfflineDemoSql.publish.xml" />
   </ItemGroup>
+  <ItemGroup>
+    <RefactorLog Include="OfflineDemoSql.refactorlog" />
+  </ItemGroup>
 </Project>

@@ -18,7 +18,7 @@ public partial class TikTokList
     {
         try
         {
-            string url = ApiRoutes.Upload;
+            string url = ApiRoutes.Shorts;
             shorts = await HttpClient.GetFromJsonAsync<List<ShortsModel>>(url);
         }
         catch (Exception ex)

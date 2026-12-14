@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Operations Version="1.0" xmlns="http://schemas.microsoft.com/sqlserver/dac/Serialization/2012/02">
+  <Operation Name="Rename Refactor" Key="6abefde8-50bf-45ee-a7f8-b9d18ae2acbb" ChangeDateTime="12/14/2026 15:17:14">
+    <Property Name="ElementName" Value="[dbo].[Shorts].[Mp4FileUrl]" />
+    <Property Name="ElementType" Value="SqlSimpleColumn" />
+    <Property Name="ParentElementName" Value="[dbo].[Shorts]" />
+    <Property Name="ParentElementType" Value="SqlTable" />
+    <Property Name="NewName" Value="VideoFileUrl" />
+  </Operation>
+</Operations>

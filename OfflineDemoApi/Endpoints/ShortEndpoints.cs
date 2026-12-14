@@ -32,35 +32,35 @@ public static class ShortEndpoints
         var title = form["Title"].ToString();
         var description = form["Description"].ToString();
         var hashtags = form["Hashtags"].ToString();
-        var mp4File = form.Files["Mp4File"];
+        var videoFile = form.Files["VideoFile"];
         var imageFile = form.Files["ImageFile"];
 
-        if (mp4File == null || imageFile == null)
+        if (videoFile == null || imageFile == null)
         {
-            return Results.BadRequest("Both MP4 and image files are required.");
+            return Results.BadRequest("Both video and image files are required.");
         }
 
         // Validate file size
         const long maxFileSize = Global.MaxFileSixe;
-        if (mp4File.Length > maxFileSize)
+        if (videoFile.Length > maxFileSize)
         {
-            return Results.BadRequest("MP4 file exceeds the 800MB limit.");
+            return Results.BadRequest("Video file exceeds the 800MB limit.");
         }
 
         var createNewParameters = new { title, description, hashtags };
         int id = await sql.SaveDataScalar<int, dynamic>("spShorts_CreateNew", createNewParameters, "sql");
 
         // Rename files
-        string? mp4FileName = $"{id}.mp4";
+        // TODO - Fix these extension lookups, create a better way to detect the extension.
+        string? videoFileName = $"{id}.{imageFile.FileName.Split('.')[1]}";
 
-        // TODO - Fix this extension lookup
         string? imageFileName = $"{id}.{imageFile.FileName.Split('.')[1]}";
 
-        // Upload MP4 file
-        var mp4BlobClient = containerClient.GetBlobClient($"shorts/{mp4FileName}");
-        await using (var mp4Stream = mp4File.OpenReadStream())
+        // Upload video file
+        var videoBlobClient = containerClient.GetBlobClient($"shorts/{videoFileName}");
+        await using (var videoStream = videoFile.OpenReadStream())
         {
-            await mp4BlobClient.UploadAsync(mp4Stream, true);
+            await videoBlobClient.UploadAsync(videoStream, true);
         }
 
         // Upload Image file
@@ -71,10 +71,10 @@ public static class ShortEndpoints
         }
 
         // Update SQL with the uploaded files
-        string? mp4FileUrl = mp4BlobClient.Uri.ToString();
+        string? videoFileUrl = videoBlobClient.Uri.ToString();
         string? imageFileUrl = imageBlobClient.Uri.ToString();
 
-        var addUploadedFilesParameters = new { id, mp4FileUrl, imageFileUrl };
+        var addUploadedFilesParameters = new { id, videoFileUrl, imageFileUrl };
 
         await sql.SaveData("spShorts_AddUploadedFiles", addUploadedFilesParameters, "sql");
 

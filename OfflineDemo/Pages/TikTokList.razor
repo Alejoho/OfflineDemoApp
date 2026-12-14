@@ -24,7 +24,7 @@ else
                 <th>Title</th>
                 <th>Description</th>
                 <th>Hashtags</th>
-                <th>Mp4 URL</th>
+                <th>Video URL</th>
                 <th>Image URL</th>
                 <th>Uploaded</th>
             </tr>
@@ -37,7 +37,7 @@ else
                     <td>@shortItem.Title</td>
                     <td>@shortItem.Description</td>
                     <td>@shortItem.Hashtags</td>
-                    <td><a href="@shortItem.Mp4FileUrl" target="_blank">View Video</a></td>
+                    <td><a href="@shortItem.VideoFileUrl" target="_blank">View Video</a></td>
                     <td><a href="@shortItem.ImageFileUrl" target="_blank">View Image</a></td>
                     <td>@(shortItem.IsUploaded ? "Yes" : "No")</td>
                 </tr>

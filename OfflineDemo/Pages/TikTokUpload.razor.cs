@@ -7,14 +7,14 @@ namespace OfflineDemo.Pages;
 public partial class TikTokUpload
 {
     private UploadModel uploadModel = new();
-    private IBrowserFile? mp4File;
+    private IBrowserFile? videoFile;
     private IBrowserFile? imageFile;
     private bool isSubmitting = false;
     private string? resultMessage;
 
-    private void HandleMp4FileChange(InputFileChangeEventArgs e)
+    private void HandleVideoFileChange(InputFileChangeEventArgs e)
     {
-        mp4File = e.File;
+        videoFile = e.File;
     }
 
     private void HandleImageFileChange(InputFileChangeEventArgs e)
@@ -38,14 +38,14 @@ public partial class TikTokUpload
     {
         resultMessage = "";
 
-        if (mp4File == null && imageFile == null)
+        if (videoFile == null && imageFile == null)
         {
-            resultMessage = "Both MP4 and Image files are required.";
+            resultMessage = "Both Video and Image files are required.";
             return;
         }
-        else if (mp4File == null)
+        else if (videoFile == null)
         {
-            resultMessage = "MP4 file is required.";
+            resultMessage = "Video file is required.";
             return;
         }
         else if (imageFile == null)
@@ -64,7 +64,7 @@ public partial class TikTokUpload
             content.Add(new StringContent(uploadModel.Hashtags ?? string.Empty), "Hashtags");
 
             // Add files
-            AddBrowserFileToFormDataContent(content, mp4File, "Mp4File", 800 * 1024 * 1024);
+            AddBrowserFileToFormDataContent(content, videoFile, "VideoFile", 800 * 1024 * 1024);
             AddBrowserFileToFormDataContent(content, imageFile, "ImageFile", 10 * 1024 * 1024);
 
             // Call the API

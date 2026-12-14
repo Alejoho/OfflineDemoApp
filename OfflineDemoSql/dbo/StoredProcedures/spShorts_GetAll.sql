@@ -2,6 +2,6 @@
 	
 AS
 begin
-	select [Id], [Title], [Description], [Hashtags], [Mp4FileUrl], [ImageFileUrl], [IsUploaded]
+	select [Id], [Title], [Description], [Hashtags], VideoFileUrl, [ImageFileUrl], [IsUploaded]
 	from dbo.Shorts;
 end
